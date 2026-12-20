@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "backend: lint",
+      "type": "shell",
+      "command": "ruff check backend\\app backend\\tests"
+    },
+    {
+      "label": "backend: type-check",
+      "type": "shell",
+      "command": "mypy --config-file backend\\pyproject.toml backend\\app"
+    },
+    {
+      "label": "backend: test",
+      "type": "shell",
+      "command": "pytest backend\\tests"
+    },
+    {
+      "label": "backend: run",
+      "type": "shell",
+      "command": "uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000"
+    }
+  ]
+}

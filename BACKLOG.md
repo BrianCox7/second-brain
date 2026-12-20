@@ -1,4 +1,11 @@
-# Development backlog — Brian's Second Brain
+# Development backlog — Second Brain
+
+> [!IMPORTANT]
+> **Superseded backlog baseline:** As of 2026-12-19, the authoritative development backlog is maintained in GitHub Issues and the **Second Brain Development** GitHub Project:
+> - Project: https://github.com/users/BrianCox7/projects/3
+> - Repository issues: https://github.com/BrianCox7/second-brain/issues
+>
+> This file is preserved as the historical baseline that was migrated into issues (SB-001 through SB-039), and should not be used as the primary execution tracker.
 
 **Baseline:** 2026-12-18 · All work items initially TODO. This is the living source for implementation progress; the functional spec is the target behavior.
 
@@ -28,12 +35,13 @@ Security gates are not postponed to Phase 4: design and baseline enforcement beg
 ## Phase 0 — Foundations
 
 ### SB-001: Repository scaffold and developer loop
-**TODO · P0 · S · Depends: none**  
+**REVIEW · P0 · S · Depends: none**  
 Establish Python/FastAPI skeleton, PostgreSQL Docker Compose local configuration, .gitignore, placeholder .env.example, linter/formatter/type-check/test workflow and documented VS Code commands. Do not install speculative frontend or provider dependencies yet unless needed.
-- [ ] Fresh checkout can build/run minimal local health endpoint and DB connection with fictional config; no personal or secret data checked in.
-- [ ] CI/test example passes with DB service; dependencies locked; private bind defaults, no production debug/auth bypass.
-- [ ] README documents setup and commands, decisions for dependency versions recorded.
+- [x] Fresh checkout can build/run minimal local health endpoint and DB connection with fictional config; no personal or secret data checked in.
+- [x] CI/test example passes with DB service; dependencies locked; private bind defaults, no production debug/auth bypass.
+- [x] README documents setup and commands, decisions for dependency versions recorded.
 - Tests: build, health and DB integration; config validation and repository secrets scan.
+- Evidence (2026-12-19): `ruff check backend\app backend\tests`, `mypy --config-file backend\pyproject.toml backend\app`, `pytest backend\tests` (7 passed, including PostgreSQL integration test).
 
 ### SB-002: Threat model and identity design
 **TODO · P0 · S · Depends: SB-001**  
@@ -236,7 +244,7 @@ Provision separate limited expiring Watch/API credentials, revocation, scope and
 
 ### SB-028: Apple Watch/Siri proof of concept
 **TODO · P2 · M · Depends: SB-027**  
-Validate watchOS dictation/request/response/speak support using dry-run fictional data; implement “Remember This” and “Ask My Brain” if feasible.
+Validate watchOS dictation/request/response/speak support using dry-run fictional data; implement “Remember This” and “Ask Second Brain” if feasible.
 - [ ] Typed/voice clients share same data and services; voice answer short and not sensitive; confirm mutations safely.
 - [ ] Document token storage/sync limitations, screen-lock/accessibility, connectivity and failures; review security before owner enables real use.
 - [ ] If platform limits prevent safe workflow, document alternatives (iPhone Shortcut or native Watch app).

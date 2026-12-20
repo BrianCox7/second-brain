@@ -19,13 +19,13 @@ flowchart TD
     D --> R["Encrypted backups / restore"]
 ```
 
-The app is a modular monolith, not separate network services for every module. Browser and API clients use shared domain services. The database is on a private network. No model receives database credentials, unrestricted database access, or a copy of the whole memory store.
+The app is a modular monolith, not separate network services for every module. Browser and API clients use shared domain services. The database is on a private network. No model receives database credentials, unrestricted database access, or a copy of the whole memory store. Initial release behavior is single-user, but services, records, and authorization must stay owner-scoped so multi-user support can be added later without a major redesign.
 
 ## 2. Technology baseline
 
 | Area | Preferred technology | Decision remaining |
 |---|---|---|
-| Backend | Python, FastAPI, Pydantic validation | Exact supported versions; choose SQLAlchemy and Alembic as defaults after compatibility check |
+| Backend | Python 3.13, FastAPI, Pydantic validation, SQLAlchemy, Alembic | Future upgrades and compatibility policy |
 | DB | PostgreSQL | Major version, extensions, volume and encryption design |
 | Search | Indexed relational queries, normalized aliases, full-text search for allowed records | Tokenization, matching/ranking thresholds; vector embeddings not MVP |
 | Frontend | React + TypeScript; Vite suggested; responsive PWA | CSS/component approach and PWA plugin, browser support |

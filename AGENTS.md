@@ -1,4 +1,4 @@
-# Agent instructions — Brian's Second Brain
+# Agent instructions — Second Brain
 
 These instructions apply to the whole repository.
 
@@ -8,13 +8,15 @@ Build a private, trustworthy personal memory assistant, initially supporting hou
 
 Read README.md, BACKLOG.md and relevant docs before changes. The specs are a baseline, not a substitute for verifying library/provider behavior when implementing. Follow user-approved scope; distinguish requirements, selected directions, proposed implementation choices, future work and open decisions in docs/DECISIONS.md.
 
+GitHub Issues and the **Second Brain Development** GitHub Project (https://github.com/users/BrianCox7/projects/3) are the authoritative development backlog and execution tracker. Use `BACKLOG.md` as a historical baseline/reference, not the live source of status.
+
 ## Working method
 
-1. Identify the requested backlog ID and check dependencies. If the request is not represented, propose a new item; ask before substantial scope changes.
+1. Identify the requested GitHub issue (or legacy SB backlog ID mapped to an issue) and check dependencies/parent-child links. If the request is not represented, propose a new issue; ask before substantial scope changes.
 2. Explain the intended slice, acceptance criteria, tests, and risks. Keep changes focused; do not silently implement the entire backlog.
 3. Implement the smallest complete, testable increment. Prefer boring, maintained libraries and simple designs. Avoid premature frameworks and broad abstraction.
 4. Run relevant automated tests, formatters, lint and type checks; report actual commands and results. Do not claim an unrun test passed.
-5. Update BACKLOG.md status only when supported by acceptance criteria; mark any incomplete work or blockers explicitly. Update specifications and decision log if an approved change makes them stale.
+5. Update issue status/fields/links in GitHub Issues/Project only when supported by acceptance criteria; mark incomplete work/blockers explicitly. Update specifications and decision log if an approved change makes them stale.
 6. Present a concise handoff including files changed, verification, unresolved decisions, privacy/security impact, and suggested next item. Do not commit/push/deploy unless asked or established as part of the task.
 
 ## Design constraints

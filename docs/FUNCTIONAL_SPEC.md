@@ -5,7 +5,7 @@ Read with [security](SECURITY.md), [data model](DATA_MODEL.md), [organization ru
 
 ## 1. Purpose and users
 
-Brian's Second Brain is a single-user personal information system that remembers what Brian knows, has, did and intends to do. It is not a general-purpose note-taking app, enterprise collaboration product, password manager, medical decision system, autonomous purchasing service, or replacement for all other productivity applications. It complements (but is not coupled to) EasyMoney and existing tools.
+Second Brain is a single-user personal information system that remembers what the owner knows, has, did and intends to do. It is not a general-purpose note-taking app, enterprise collaboration product, password manager, medical decision system, autonomous purchasing service, or replacement for all other productivity applications. It complements (but is not coupled to) EasyMoney and existing tools.
 
 The user should not need to recall how information is organized, which module stores it, or what exact terms were used to record it. This is first and foremost a personal recall assistant, not a chatbot that improvises facts.
 
@@ -80,7 +80,7 @@ Responsive web UI: one clear Ask/Remember text input, answer/proposal area, hist
 
 Use a companion installable PWA on the iPhone, with typing and device dictation. Keep private data out of service-worker/static caches and offline storage by default; no offline write queue initially. A standard browser works without installing a VPN client if appropriate secure access is provided. Do not expose highly sensitive information on employer-managed devices.
 
-Future Watch/Siri interface: “Remember This” and “Ask My Brain” shortcuts. Prompt for dictation, submit authenticated HTTPS request, return compact text and optionally speak it; suppress sensitive spoken responses. Verify specific watchOS support and authentication constraints experimentally before promising the UX. A combined automatic intent shortcut is later polish.
+Future Watch/Siri interface: “Remember This” and “Ask Second Brain” shortcuts. Prompt for dictation, submit authenticated HTTPS request, return compact text and optionally speak it; suppress sensitive spoken responses. Verify specific watchOS support and authentication constraints experimentally before promising the UX. A combined automatic intent shortcut is later polish.
 
 ### FR-07 — Future specialized modules
 
@@ -125,4 +125,4 @@ None of these future modules is needed to ship the basic MVP except its foundati
 - Reliable transactions, deterministic retry handling and migrations; prevent accidental destructive actions.
 - Accessibility: readable at mobile sizes, keyboard navigation, screen-reader labels, no color-only statuses.
 - User controls: export, audit, recovery, data classification, credential revocation; no hidden nonessential analytics.
-- Maintenance: reproducible local setup, dependency updates and tests. No premature multi-user architecture; owner field and actor context for consistent policy enforcement.
+- Maintenance: reproducible local setup, dependency updates and tests. Initial release remains single-user, while preserving owner field and actor context boundaries so future multi-user support does not require a major redesign.

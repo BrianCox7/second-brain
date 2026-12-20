@@ -11,10 +11,10 @@ Use stable decision IDs. When making consequential changes, add an ADR entry wit
 
 | ID | Status | Decision / context | Rationale / alternatives |
 |---|---|---|---|
-| D-001 | Requirement | Name: Brian's Second Brain; natural-language personal memory rather than a conventional notes app. | Low-friction recall and capture, no required manual folder/category. Existing memory apps researched, but no confirmed complete Watch + typed + browser workflow. |
+| D-001 | Requirement | Name: Second Brain; natural-language personal memory rather than a conventional notes app. | Low-friction recall and capture, no required manual folder/category. Existing memory apps researched, but no confirmed complete Watch + typed + browser workflow. |
 | D-002 | Requirement | iPhone typed queries and browser access from work laptop, voice interface on Apple Watch eventually. | Multiple clients, one data store; avoid native clients for all platforms. |
 | D-003 | Preferred | Responsive web/PWA, React/TypeScript, standard browser; iPhone home-screen install. | One frontend; actual Safari installation and privacy behavior to test. Native iPhone app not required. |
-| D-004 | Future | Apple Watch via Apple Shortcuts first, “Remember This” and “Ask My Brain”; spoken answers and future one-intent interface. | Avoid building watchOS app initially; test supported actions/security. Native watchOS if Shortcut limitations warrant. |
+| D-004 | Future | Apple Watch via Apple Shortcuts first, “Remember This” and “Ask Second Brain”; spoken answers and future one-intent interface. | Avoid building watchOS app initially; test supported actions/security. Native watchOS if Shortcut limitations warrant. |
 | D-005 | Preferred | Python/FastAPI backend; modular monolith; separate API/AI/domain/data layers. | Familiar stack, shared service logic; Docker Compose deployment, separate app/database containers. |
 | D-006 | Preferred | PostgreSQL canonical relational store, instead of earlier SQLite-first idea. | Flexible constraints, concurrency and extensibility; not inherently secure; more operational overhead. No vector database as sole truth. |
 | D-007 | Requirement | Facts update with history; events append; provenance and no fabricated recall. | Distinguish current state from past occurrence, corrections from changes. |
@@ -38,15 +38,17 @@ Use stable decision IDs. When making consequential changes, add an ADR entry wit
 | D-025 | Future | Semantic search/embeddings optional if measured need; local inference option. | Indexes inherit sensitivity, never authoritative. |
 | D-026 | Proposed | PWA private data not cached/offline by default, app-generated responses avoid leaked metadata. | Security vs offline convenience. |
 | D-027 | Proposed | Documentation + Markdown backlog in Git; small slices with test acceptance, no real data during dev. | Transparent workflow with Codex; GitHub Issues later if useful. |
-| D-028 | Proposed | Suggested SQLAlchemy/Alembic, Vite, pytest and appropriate frontend tests; exact versions unselected. | Conventional stack; pin and verify compatibility first. |
+| D-028 | Accepted | SB-001 backend baseline uses Python 3.13, FastAPI, SQLAlchemy, Alembic, PostgreSQL, pytest, ruff, mypy with pinned versions in repository lockfiles. | Meets SB-001 reproducibility and developer-loop requirements while staying within documented architecture preferences. |
 | D-029 | Proposed | 30-day soft-delete recovery suggestion, daily encrypted backups, RPO ≤24h, RTO ≤one day if hardware available, quarterly restore test suggestion. | User to approve retention/recovery objectives; no runtime guarantees. |
 | D-030 | Preferred | Keep EasyMoney separate; reuse general stack experience, no cross-app data sharing by default. | Reduces security exposure and coupling. |
+| D-031 | Accepted | Initial release remains single-user, but architecture must remain owner-scoped and actor-context-driven so future multi-user support can be added without major redesign. | Preserves current MVP scope and complexity while preventing a rewrite of authorization and data ownership boundaries later. |
+| D-032 | Accepted | GitHub Issues + the existing **Second Brain Development** GitHub Project are the authoritative development backlog; BACKLOG.md is retained as historical baseline. | Supports dependency tracking, parent/sub-issue hierarchy, project fields, and execution visibility in one workflow while preserving the original specification baseline in version control. |
 
 ## Open decisions / questions before related work
 
 | ID | Needed by | Decision |
 |---|---|---|
-| O-01 | SB-001–002 | Exact dependency versions, lint/test/CI tools, repo convention; keep code in private Git only. |
+| O-01 | SB-002 | Additional repo conventions and any tooling changes beyond SB-001 baseline. SB-001 selected Python 3.13, FastAPI, SQLAlchemy, Alembic, pytest, ruff, and mypy with pinned versions. |
 | O-02 | SB-002–004 | Trusted IdP provider, passkey enrollment and recovery, OIDC deployment location/claims, grant/profile elevation policy. |
 | O-03 | SB-003, SB-023 | Self-host hardware, network/admin plan, public ingress/Tunnel vs alternatives, domain, work-device policy/permissions, availability. |
 | O-04 | SB-004, SB-022 | Classification defaults, restricted vs personal session permissions, user step-up and separate Watch scope; ensure no disclosure via links/aggregate counts. |

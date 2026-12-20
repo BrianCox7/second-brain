@@ -1,0 +1,53 @@
+name: backend-ci
+
+on:
+  push:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.2
+        env:
+          POSTGRES_DB: second_brain
+          POSTGRES_USER: second_brain_app
+          POSTGRES_PASSWORD: second_brain_app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U second_brain_app -d second_brain"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql+psycopg://second_brain_app:second_brain_app@127.0.0.1:5432/second_brain
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.lock
+
+      - name: Ruff
+        run: ruff check backend/app backend/tests
+
+      - name: Mypy
+        run: mypy --config-file backend/pyproject.toml backend/app
+
+      - name: Pytest
+        run: pytest backend/tests

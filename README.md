@@ -1,12 +1,11 @@
-# Brian's Second Brain
+# Second Brain
 
 A private, self-hostable personal memory assistant. Ask a question or record a memory by typing or speaking a sentence, from a phone, browser, and eventually Apple Watch.
 
-**Project status:** Planning / pre-implementation  
-**Specification baseline:** 2026-12-18  
-**Working repository name (proposed):** `brians-second-brain`
+**Project status:** SB-001 scaffold complete  
+**Specification baseline:** 2026-12-18
 
-This is a documentation-only starter repository. It contains no executable application, real memories, secrets, infrastructure, or database. Examples are fictional; household categories and classification rules are based on the existing inventory template.
+This repository includes a minimal backend scaffold for incremental delivery. Use fictional data only in development and testing until the real-data release gate in [docs/SECURITY.md](docs/SECURITY.md) is passed.
 
 ## Start here
 
@@ -14,7 +13,7 @@ This is a documentation-only starter repository. It contains no executable appli
 2. Open that folder in VS Code. Initialize Git if needed.
 3. Read [AGENTS.md](AGENTS.md), [Functional specification](docs/FUNCTIONAL_SPEC.md), [Security and privacy](docs/SECURITY.md), and [Backlog](BACKLOG.md).
 4. Review the proposed choices in [Design decisions](docs/DECISIONS.md). Do not mistake a preferred default for an approved production configuration.
-5. Ask Codex to implement **the next ready backlog item only**. Review the plan, code, and tests, then commit the increment.
+5. Ask Codex to implement **the next ready GitHub issue only** (or mapped SB ID issue). Review the plan, code, and tests, then commit the increment.
 6. Never enter actual personal data until the real-data release gate in the security specification passes.
 
 ## Documents
@@ -32,6 +31,14 @@ This is a documentation-only starter repository. It contains no executable appli
 | [BACKLOG.md](BACKLOG.md) | Dependency-ordered, testable work items |
 | [docs/TESTING.md](docs/TESTING.md) | Test strategy and end-to-end release scenarios |
 
+## Development tracking
+
+- **Authoritative backlog:** GitHub Issues in this repository  
+  https://github.com/BrianCox7/second-brain/issues
+- **Authoritative project board:** Second Brain Development  
+  https://github.com/users/BrianCox7/projects/3
+- [BACKLOG.md](BACKLOG.md) is preserved as the historical baseline that was migrated into issues.
+
 ## Product principles
 
 - **Capture in seconds.** Do not make maintaining the system another organizational chore.
@@ -42,18 +49,53 @@ This is a documentation-only starter repository. It contains no executable appli
 - **Own the data.** Export, restore, and retain useful data without relying on any particular AI provider.
 - **Build incrementally.** The first practical workflows are household organization, general facts, and historical events.
 
-## Suggested Git setup (PowerShell, from the project root)
+## Developer setup (PowerShell, from the project root)
 
-Only initialize if it is not already a Git repository.
+### 1) Start PostgreSQL
 
 ```powershell
-git init -b main
-git add README.md AGENTS.md BACKLOG.md docs
-git commit -m "docs: establish Second Brain specification and backlog"
-code .
+docker compose up -d db
 ```
 
-Create a **private** GitHub repository if desired and add its remote. Never commit database files, exported memories, credentials, OAuth configurations with secrets, backup keys or the actual household inventory workbook. Add a .gitignore before scaffolding.
+PostgreSQL binds to `127.0.0.1:5432` only by default.
+
+### 2) Create a virtual environment and install dependencies
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r backend\requirements.lock
+```
+
+### 3) Configure environment
+
+```powershell
+Copy-Item .env.example .env
+```
+
+### 4) Run the API
+
+```powershell
+uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+Health checks:
+
+- `GET http://127.0.0.1:8000/health`
+- `GET http://127.0.0.1:8000/health/db`
+
+### 5) Run checks
+
+```powershell
+ruff check backend\app backend\tests
+mypy --config-file backend\pyproject.toml backend\app
+pytest backend\tests
+```
+
+VS Code tasks are available in [tasks.json](.vscode/tasks.json): `backend: run`, `backend: lint`, `backend: type-check`, and `backend: test`.
+
+Create a **private** GitHub repository if desired and add its remote. Never commit database files, exported memories, credentials, OAuth configurations with secrets, backup keys or the actual household inventory workbook.
 
 ## First Codex prompt
 
