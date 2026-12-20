@@ -80,6 +80,8 @@ Copy-Item .env.example .env
 uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
+For SB-003 local/test auth flows, configure the synthetic auth variables in [.env.example](.env.example) (`AUTH_OWNER_SUBJECT`, `AUTH_ISSUER`, `AUTH_AUDIENCE`, `AUTH_TEST_JWT_SECRET`).
+
 Health checks:
 
 - `GET http://127.0.0.1:8000/health`

@@ -1,9 +1,11 @@
 from fastapi import FastAPI, Response, status
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.auth import router as auth_router
 from app.db import check_database_connection
 
 app = FastAPI(title="Second Brain API", version="0.1.0")
+app.include_router(auth_router)
 
 
 @app.get("/health")

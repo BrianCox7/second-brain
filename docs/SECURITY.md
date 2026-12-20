@@ -58,6 +58,8 @@ These are planning decisions for SB-002 and are not a production security certif
 - Require passkey-capable strong MFA for owner login.
 - Maintain explicit login, session revocation, and recovery procedures before real-data gate.
 - Keep personal vs restricted access profile assignment server-issued only (never client-declared).
+- Recovery is IdP-managed: account/passkey recovery occurs through Auth0-managed verified recovery mechanisms; application does not implement custom password reset or cryptographic recovery flows.
+- Local development and tests use an isolated synthetic auth mode with fictional identities and secrets only; no production tenant credentials are required for routine development.
 
 Open implementation details remain in [docs/DECISIONS.md](./DECISIONS.md) and must be completed during SB-003/SB-004 (exact claims mapping, recovery mechanics, and step-up UX/session policy).
 
