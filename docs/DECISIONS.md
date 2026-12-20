@@ -43,13 +43,14 @@ Use stable decision IDs. When making consequential changes, add an ADR entry wit
 | D-030 | Preferred | Keep EasyMoney separate; reuse general stack experience, no cross-app data sharing by default. | Reduces security exposure and coupling. |
 | D-031 | Accepted | Initial release remains single-user, but architecture must remain owner-scoped and actor-context-driven so future multi-user support can be added without major redesign. | Preserves current MVP scope and complexity while preventing a rewrite of authorization and data ownership boundaries later. |
 | D-032 | Accepted | GitHub Issues + the existing **Second Brain Development** GitHub Project are the authoritative development backlog; BACKLOG.md is retained as historical baseline. | Supports dependency tracking, parent/sub-issue hierarchy, project fields, and execution visibility in one workflow while preserving the original specification baseline in version control. |
+| D-033 | Accepted | SB-002 selected Auth0 as the OIDC/passkey provider direction, Cloudflare Tunnel as ingress-planning assumption, and restricted profile default to deny Sensitive/Restricted data and exports. | Satisfies SB-002 requirement to choose an authentication/identity trust direction while preserving explicit implementation and validation gates for SB-003/SB-004. |
 
 ## Open decisions / questions before related work
 
 | ID | Needed by | Decision |
 |---|---|---|
 | O-01 | SB-002 | Additional repo conventions and any tooling changes beyond SB-001 baseline. SB-001 selected Python 3.13, FastAPI, SQLAlchemy, Alembic, pytest, ruff, and mypy with pinned versions. |
-| O-02 | SB-002–004 | Trusted IdP provider, passkey enrollment and recovery, OIDC deployment location/claims, grant/profile elevation policy. |
+| O-02 | SB-003–004 | Auth0/provider direction selected in SB-002. Remaining decisions: exact claims mapping, passkey enrollment/recovery mechanics, OIDC environment setup, and grant/profile elevation/session policy implementation details. |
 | O-03 | SB-003, SB-023 | Self-host hardware, network/admin plan, public ingress/Tunnel vs alternatives, domain, work-device policy/permissions, availability. |
 | O-04 | SB-004, SB-022 | Classification defaults, restricted vs personal session permissions, user step-up and separate Watch scope; ensure no disclosure via links/aggregate counts. |
 | O-05 | SB-005/023 | Field-encryption coverage and search tradeoffs, key custody/rotation/recovery, secrets management and backup storage/retention/RPO/RTO. |

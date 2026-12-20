@@ -19,6 +19,29 @@ Protect original inputs, facts, dates, locations, family/pet/medical/financial d
 | Accidental overwrite, duplicate retry, destructive action | Confirmation, validation, versions and transactions, audit/revisions, backups and recovery |
 | Software supply chain, CI leakage | Lock dependencies, scan, minimize images and runtime capabilities, separate environments and fake CI data; never commit credentials or data |
 
+### SB-002 threat-model assumptions (approved 2026-12-20)
+
+- **Authentication provider direction:** Auth0 (OIDC + passkey-capable).
+- **Ingress planning assumption:** Cloudflare Tunnel in front of application origin.
+- **Initial profile policy direction:** restricted profile denies Sensitive/Restricted data and all export operations by default.
+
+These are planning decisions for SB-002 and are not a production security certification. SB-003/SB-004 must implement and test the controls before real-data admission.
+
+### SB-002 trust boundaries and attack paths
+
+1. **Browser/phone/Watch client -> Cloudflare Tunnel edge -> app origin**  
+   Risks: token theft, replay, origin bypass, misconfigured trust of proxy headers.  
+   Required controls: strict origin allowlist, validated OIDC/session tokens server-side, deny direct-origin public exposure, CSRF/session protections, metadata-safe logging.
+2. **App origin -> Auth0 (OIDC)**  
+   Risks: issuer/audience misconfiguration, weak recovery path, stale/revoked grants still accepted.  
+   Required controls: strict issuer/audience/signature/nonce-state validation, owner-subject pinning, tested revocation/recovery path, short-lived sessions with rotation.
+3. **App origin -> PostgreSQL and backups**  
+   Risks: privilege escalation, plaintext leakage via logs/backups, key handling failures.  
+   Required controls: least-privilege DB role split, encrypted backups, redacted logs, key custody/rotation procedures.
+4. **App origin -> optional external AI provider (future SB-014+)**  
+   Risks: raw input/result privacy leakage, policy bypass via model/tool output.  
+   Required controls: local-default egress policy, bounded allowlisted tools, pre-send and pre-return privacy checks, deny-by-default on uncertainty.
+
 ## 2. Authentication and authorization
 
 - Single allowed owner, no self-registration. Prefer a maintained OIDC provider with passkeys/strong MFA support. Verify issuer/audience, signatures, nonce/state/PKCE as appropriate; provision owner by configured stable subject. Select and test provider and recovery process; do not implement password storage or cryptographic protocols.
@@ -27,6 +50,16 @@ Protect original inputs, facts, dates, locations, family/pet/medical/financial d
 - Apple Watch future: separate random scoped credential provisioned from authenticated personal browser, store only protected verifier/digest, use Authorization header over HTTPS, no credentials in URLs; expiration, rotation, revoke, per-credential rate limits. Shortcut secrets may be visible to a device user/sync/sharing; never equate Shortcut with a hardware-protected credential. Verify watchOS constraints, consider narrower capture/read split and alternative if safe credential storage isn't achievable.
 - All resource and operation authorization enforced at service/repository boundary including queries, counts, linked metadata, histories and search, direct/QR URLs, exports, background tasks, import and AI calls. No raw owner_id from clients. Ineligible data is not revealed via existence, error messages or result count.
 - Use least-privilege DB runtime role, separate migration/admin role; no public DB port. No unauthenticated diagnostics with application information. Scope exports and backups; restricted profiles cannot export.
+
+### SB-002 authentication design direction (owner-approved)
+
+- Use **Auth0** as the preferred OIDC provider direction for SB-003 implementation.
+- Provision exactly one owner subject (no self-signup).
+- Require passkey-capable strong MFA for owner login.
+- Maintain explicit login, session revocation, and recovery procedures before real-data gate.
+- Keep personal vs restricted access profile assignment server-issued only (never client-declared).
+
+Open implementation details remain in [docs/DECISIONS.md](./DECISIONS.md) and must be completed during SB-003/SB-004 (exact claims mapping, recovery mechanics, and step-up UX/session policy).
 
 ## 3. Classification and egress policy
 
@@ -86,6 +119,20 @@ Before entering real memories or exposing service remotely, record acceptance ev
 - [ ] Production export, audit, deletion/restore and source history access policies verified.
 - [ ] Dependency/security scan triaged; operating/patching and incident/recovery checklist documented.
 - [ ] User understands residual risk (running server, browser/voice monitoring, third-party providers, remote access availability) and explicitly approves real-data admission.
+
+## 8. SB-002 design review checklist (pre-implementation)
+
+- [ ] Confirm Auth0 tenant controls: issuer/audience, key rotation, passkey/MFA policy, and recovery path.
+- [ ] Define owner subject bootstrap and lock-down process.
+- [ ] Define personal vs restricted profile issuance and non-bypass rules.
+- [ ] Define session lifetime, rotation, revocation, and logout semantics.
+- [ ] Define Cloudflare Tunnel trust boundary and direct-origin bypass prevention.
+- [ ] Define negative tests for SB-003/SB-004:
+  - invalid issuer/audience/signature
+  - stale/revoked session
+  - CSRF mutation attempt
+  - restricted-profile denied sensitive lookup/export
+  - unauthorized existence leak through search/count/metadata
 
 Remote deployment with synthetic data may be used for validation on a tightly controlled path; don't expose real data just because feature tests pass. Repeat gate review before expansion of access, sensitive capability, local/cloud provider, Watch or imports/attachments.
 
