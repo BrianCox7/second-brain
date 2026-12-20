@@ -32,9 +32,9 @@ jobs:
       DATABASE_URL: postgresql+psycopg://second_brain_app:second_brain_app@127.0.0.1:5432/second_brain
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
 
